@@ -12,6 +12,6 @@ async function add(relative){
   else entries['connector-builder/'+relative]=new Uint8Array(await readFile(full));
 }
 // Explicit distribution list keeps state, credentials, dependencies and backups out.
-for(const name of ['README.md','CONTRACT.md','SOURCES.md','AGENTS.md','CLAUDE.md','LICENSE','.gitignore','.nvmrc','package.json','package-lock.json','tsconfig.json','src','test','fixtures','scripts'])await add(name);
+for(const name of ['README.md','TROUBLESHOOTING.md','SETUP_PROMPT.md','CONTRACT.md','SOURCES.md','AGENTS.md','CLAUDE.md','LICENSE','.gitignore','.nvmrc','package.json','package-lock.json','tsconfig.json','src','test','fixtures','scripts'])await add(name);
 await writeFile(join(root,'connector-builder.zip'),zipSync(entries));
 console.log('Created connector-builder.zip ('+Object.keys(entries).length+' files)');

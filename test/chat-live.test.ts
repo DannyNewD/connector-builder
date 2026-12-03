@@ -11,7 +11,7 @@ import type {Event} from '../src/model.ts';
 test('chat live cache deduplicates, invalidates on approval and only falls back to matching record',async()=>{
   const dir=await mkdtemp(join(tmpdir(),'chat-live-'));
   try{
-    const e=new Engine(dir);await e.init();let calls=0;
+    const e=new Engine(dir);await e.init();const source=e.source('one');source.versions=[{id:'old',code:'',reviewer:'test',approvedAt:'test',proposalId:'test'},{id:'new',code:'',reviewer:'test',approvedAt:'test',proposalId:'test'}];source.activeVersion='old';let calls=0;
     e.trackLive=async(id,container)=>{calls++;return {ok:true,sourceId:id,container,version:'v',mode:'live',sourceUrl:'https://example.com',capturedAt:'2026-12-03T00:00:00Z',fetchedAt:'2026-12-03T00:00:00Z',availability:{vessel:'absent',portRole:'absent'},events:[]};};
     const a=await Promise.all([e.trackForChat('one','ONEU1726463'),e.trackForChat('one','ONEU1726463')]);
     assert.equal(calls,1);assert.equal(a[0].mode,'live');

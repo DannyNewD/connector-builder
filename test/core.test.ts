@@ -32,7 +32,7 @@ test('ONE rejects port-name misclassification and retries with the failing code 
   const dir=await mkdtemp(join(tmpdir(),'one-feedback-'));const prompts:string[]=[];
   try{
     const e=new Engine(dir,{async generate(prompt){prompts.push(prompt);return {code,diagnosis:'reproduced port-name bug',tests:[]}}});
-    await e.init();const job=e.build(e.source('one'));await e.queue;
+    await e.init();await e.reset();const job=e.build(e.source('one'));await e.queue;
     assert.equal(job.status,'failed');assert.equal(prompts.length,3);
     assert.ok(prompts[1].includes(code));assert.match(prompts[1],/Event 3: expected .*DEPA.*actual .*LOAD/);
   }finally{await rm(dir,{recursive:true,force:true})}
@@ -41,7 +41,7 @@ test('ONE rejects port-name misclassification and retries with the failing code 
 test('three attempts maximum, restart marks unfinished jobs failed',async()=>{
   const dir=await mkdtemp(join(tmpdir(),'connector-test-'));let calls=0;
   try{
-    const e=new Engine(dir,{async generate(){calls++;throw Error('provider unavailable')}});await e.init();
+    const e=new Engine(dir,{async generate(){calls++;throw Error('provider unavailable')}});await e.init();await e.reset();
     const s=e.source('yangming');const job=e.build(s);await e.queue;
     assert.equal(calls,3);assert.equal(job.status,'failed');assert.equal(s.autoBlocked,true);assert.equal(s.activeVersion,undefined);
     job.status='running';s.jobId=job.id;e.save();
@@ -52,7 +52,7 @@ test('three attempts maximum, restart marks unfinished jobs failed',async()=>{
 test('stale proposal cannot activate; rejected proposals block automated retries',async()=>{
   const dir=await mkdtemp(join(tmpdir(),'connector-test-'));
   try{
-    const e=new Engine(dir);await e.init();const s=e.source('yangming');
+    const e=new Engine(dir);await e.init();await e.reset();const s=e.source('yangming');
     const p={id:'candidate',sourceId:s.id,baseVersion:undefined,sampleHash:hash(e.body(s)),diff:'',fixtures:[],validation:{passed:true,tests:3},status:'pending',code:'function parse(){return []}',diagnosis:'test',tests:[]};
     e.state.proposals.push(p);s.proposalId=p.id;e.format(s.id,2);
     await assert.rejects(e.approve(p.id,'reviewer'),/Stale/);assert.equal(s.activeVersion,undefined);

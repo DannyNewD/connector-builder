@@ -1,0 +1,115 @@
+{
+  "yangming": {
+    "id": "4360ea7d-e530-44e1-b2b5-da38810ee37f",
+    "code": "function parse(raw,context){const data=JSON.parse(raw);if(!Array.isArray(data.containerList))throw new Error('Unknown format');const clean=x=>String(x==null?'':x).replace(/<br\\s*\\/?\\s*>/gi,' ').replace(/<[^>]*>/g,'').trim();const out=[];for(const c of data.containerList){const rows=Array.isArray(c.dcsaStatusInfo)&&c.dcsaStatusInfo.length?c.dcsaStatusInfo:c.ctStatusInfo;if(!Array.isArray(rows))throw new Error('Unknown format');for(const r of rows){const date=clean(r.moveDate);if(!date)continue;const m=date.match(/^(\\d{4})[\\/-](\\d{1,2})[\\/-](\\d{1,2})[ T](\\d{1,2}):(\\d{2})(?::(\\d{2}))?$/);if(!m)throw new Error('Invalid date');const pad=x=>String(x).padStart(2,'0');const eventTime=m[1]+'-'+pad(m[2])+'-'+pad(m[3])+'T'+pad(m[4])+':'+m[5]+':'+(m[6]||'00');const d=clean(r.eventDesc);let eventType='EQUIPMENT',eventCode='OTHER';if(/\\b(arrival|arrived)\\b/i.test(d)){eventType='TRANSPORT';eventCode='ARRI'}else if(/\\b(departure|departed)\\b/i.test(d)){eventType='TRANSPORT';eventCode='DEPA'}else if(/\\b(discharge|discharged|unloaded)\\b/i.test(d))eventCode='DISC';else if(/\\b(load|loaded|on board)\\b/i.test(d))eventCode='LOAD';else if(/\\b(gate in|received at origin)\\b/i.test(d))eventCode='GTIN';else if(/\\b(gate out|empty to shipper|full to consignee)\\b/i.test(d))eventCode='GTOT';else eventType='SHIPMENT';const cl=clean(r.eventClassifie||r.eventClassifier).toLowerCase();const classifier=/^(actual|act)$/.test(cl)?'ACT':/^(estimated|estimate|est)$/.test(cl)?'EST':/^(planned|plan|pln)$/.test(cl)?'PLN':!cl&&eventCode!=='OTHER'?'ACT':'UNKNOWN';const e={container:clean(c.returnTrackNo||c.queryTrackNo)||(context&&context.container)||'',eventType,eventCode,eventTime,timeZone:null,classifier,location:clean(r.atFacility)||clean(r.toFacility)||'UNKNOWN'};if(d)e.description=d;let v=String(r.vesselVoyage||r.tsMode||'').replace(/<br\\s*\\/?\\s*>/gi,'\\n').replace(/<[^>]*>/g,'').trim();let parts=v.split(/\\n+/).map(s=>s.trim()).filter(Boolean);if(parts.length&&/^(VESSEL|TRUCK)$/i.test(parts[0]))parts.shift();v=parts.join(' ');const vm=v.match(/^(.*?)\\s*\\(([^()]+)\\)\\s*$/);if(vm){v=vm[1].trim();if(vm[2].trim())e.voyage=vm[2].trim()}if(v&&!/^(VESSEL|TRUCK)$/i.test(v))e.vessel=v;out.push(e)}}return out.sort((a,b)=>a.eventTime.localeCompare(b.eventTime))}",
+    "reviewer": "Bundled demo seed — automated validation, not human review",
+    "approvedAt": "2026-12-03T16:24:56.949Z",
+    "proposalId": "f7324701-45c3-4749-a24b-dff688b30dfe",
+    "tests": [
+      {
+        "name": "captured Yang Ming response",
+        "raw": "$current",
+        "expected": [
+          {
+            "container": "FFAU1287557",
+            "eventType": "EQUIPMENT",
+            "eventCode": "GTOT",
+            "eventTime": "2026-09-20T00:03:00",
+            "timeZone": null,
+            "classifier": "ACT",
+            "location": "YANTIAN - YANTIAN INTERNATIONAL CONTAINER TERMINAL",
+            "description": "Gate out of Empty Equipment by Truck at Port terminal"
+          },
+          {
+            "container": "FFAU1287557",
+            "eventType": "EQUIPMENT",
+            "eventCode": "GTIN",
+            "eventTime": "2026-09-20T15:52:00",
+            "timeZone": null,
+            "classifier": "ACT",
+            "location": "YANTIAN - YANTIAN INTERNATIONAL CONTAINER TERMINAL",
+            "description": "Gate in of Laden Equipment by Truck at Port terminal"
+          },
+          {
+            "container": "FFAU1287557",
+            "eventType": "EQUIPMENT",
+            "eventCode": "LOAD",
+            "eventTime": "2026-10-13T20:53:00",
+            "timeZone": null,
+            "classifier": "ACT",
+            "location": "YANTIAN - YANTIAN INTERNATIONAL CONTAINER TERMINAL",
+            "description": "Load of Laden Equipment onto Vessel at Port terminal",
+            "voyage": "047E",
+            "vessel": "ONE MANCHESTER"
+          },
+          {
+            "container": "FFAU1287557",
+            "eventType": "TRANSPORT",
+            "eventCode": "DEPA",
+            "eventTime": "2026-10-14T05:10:00",
+            "timeZone": null,
+            "classifier": "ACT",
+            "location": "YANTIAN - YANTIAN INTERNATIONAL CONTAINER TERMINAL",
+            "description": "Departure by Vessel at Port terminal",
+            "voyage": "047E",
+            "vessel": "ONE MANCHESTER"
+          },
+          {
+            "container": "FFAU1287557",
+            "eventType": "TRANSPORT",
+            "eventCode": "ARRI",
+            "eventTime": "2026-11-25T07:14:00",
+            "timeZone": null,
+            "classifier": "ACT",
+            "location": "SAVANNAH - GARDEN CITY MARINE TERMINAL",
+            "description": "Arrival by Vessel at Port terminal"
+          },
+          {
+            "container": "FFAU1287557",
+            "eventType": "EQUIPMENT",
+            "eventCode": "DISC",
+            "eventTime": "2026-11-25T20:12:00",
+            "timeZone": null,
+            "classifier": "ACT",
+            "location": "SAVANNAH - GARDEN CITY MARINE TERMINAL",
+            "description": "Discharge of Laden Equipment from Vessel at Port terminal"
+          },
+          {
+            "container": "FFAU1287557",
+            "eventType": "EQUIPMENT",
+            "eventCode": "GTOT",
+            "eventTime": "2026-11-30T13:35:00",
+            "timeZone": null,
+            "classifier": "ACT",
+            "location": "SAVANNAH - GARDEN CITY MARINE TERMINAL",
+            "description": "Gate out of Laden Equipment by Truck at Port terminal"
+          }
+        ]
+      },
+      {
+        "name": "conventional timeline and undated row",
+        "raw": "{\"containerList\":[{\"ctStatusInfo\":[{\"moveDate\":\"2026/10/13 20:53\",\"eventDesc\":\"On Board\",\"atFacility\":\"YANTIAN - YICT\",\"tsMode\":\"ONE MANCHESTER<BR />(047E)\"},{\"moveDate\":\"\",\"eventDesc\":\"Discharged\",\"atFacility\":\"SAVANNAH\"}]}]}",
+        "expected": [
+          {
+            "container": "FFAU1287557",
+            "eventType": "EQUIPMENT",
+            "eventCode": "LOAD",
+            "eventTime": "2026-10-13T20:53:00",
+            "timeZone": null,
+            "classifier": "ACT",
+            "location": "YANTIAN - YICT",
+            "description": "On Board",
+            "voyage": "047E",
+            "vessel": "ONE MANCHESTER"
+          }
+        ]
+      }
+    ],
+    "diagnosis": "The sample contains both conventional and DCSA timelines. The parser uses the seven DCSA events, preserves their actual classifications and extracts vessel and voyage only where supplied. The previous failure was invalid JSON output.",
+    "provider": "codex",
+    "validation": {
+      "passed": true,
+      "tests": 5
+    }
+  }
+}

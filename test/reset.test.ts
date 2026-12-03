@@ -37,7 +37,7 @@ test('global reset backs up completed work, drains jobs, clears watches and rest
     assert.ok(e.state.sources.every(s=>s.health==='unbuilt'&&s.formatVersion===1&&!s.activeVersion&&!s.jobId&&!s.proposalId&&!s.versions.length));
     assert.equal(JSON.stringify(e.state.sources.map(s=>s.sample)),fixtures);
     assert.equal(await readFile(new URL('../fixtures/examples.json',import.meta.url),'utf8'),examples);
-    await assert.rejects(e.watch(s.id,s.container),/No approved connector/);
+    await assert.rejects(e.watch(s.id,s.container),/Парсер для Yang Ming/);
     assert.ok(!logBuffer.some(l=>l.message==='old-session-marker'));
     const again=await (await post('/api/reset')).json();assert.notEqual(again.backup,result.backup);
     assert.equal((await readdir(dir)).filter(f=>f.startsWith('state.backup-')).length,2);

@@ -12,7 +12,7 @@ const sample=(body:string):Sample=>({body,url:'https://www.yangming.com/',conten
 test('monitor interval persists across restart and rejects values outside slider choices',async()=>{
   const dir=await mkdtemp(join(tmpdir(),'monitor-settings-'));
   try{
-    const e=new Engine(dir);await e.init();assert.equal(e.monitorIntervalSeconds,15);
+    const e=new Engine(dir);await e.init();await e.reset();assert.equal(e.monitorIntervalSeconds,15);
     e.setMonitorInterval(30);assert.equal(new Engine(dir).monitorIntervalSeconds,30);
     for(const value of [0,4,31,301,NaN,'30'])assert.throws(()=>e.setMonitorInterval(value as number));
     assert.equal(e.monitorIntervalSeconds,30);
@@ -22,7 +22,7 @@ test('monitor interval persists across restart and rejects values outside slider
 test('live lookup uses approved code on a different journey without altering recorded state or starting AI',async()=>{
   const dir=await mkdtemp(join(tmpdir(),'live-lookup-'));
   try{
-    const e=new Engine(dir,{async generate(){throw Error('Live lookup must not invoke a provider')}});await e.init();
+    const e=new Engine(dir,{async generate(){throw Error('Live lookup must not invoke a provider')}});await e.init();await e.reset();
     let fetched=0;const acquire=async()=>{fetched++;return sample(JSON.stringify([{container:'TEST1234567',eventType:'TRANSPORT',eventCode:'ARRI',eventTime:'2026-12-01T10:00:00',timeZone:null,classifier:'EST',location:'Example port'}]))};
     assert.equal((await e.trackLive('yangming','TEST1234567',acquire)).ok,false);assert.equal(fetched,0);
     const s=e.source('yangming');s.activeVersion='approved';s.versions.push({id:'approved',code:'function parse(raw){return JSON.parse(raw)}',reviewer:'test seed (not human review)',approvedAt:'2026-12-02',proposalId:'seed'});

@@ -72,6 +72,7 @@ export async function startServer(port=Number(process.env.PORT||4317),engine=new
         engine.events.on('stage',write);const heartbeat=setInterval(()=>res.write(': heartbeat\n\n'),15000);
         req.on('close',()=>{clearInterval(heartbeat);engine.events.off('stage',write);streams.delete(res);});return;
       }
+      if(req.method==='GET'&&path==='/api/runtime'){send(200,{pid:process.pid,token:process.env.SERVER_TOKEN||null});return;}
       if(req.method==='GET'&&path==='/api/provider'){send(200,providerInfo());return;}
       if(req.method==='GET'&&path==='/api/examples'){send(200,JSON.parse(await readFile(new URL('../fixtures/examples.json',import.meta.url),'utf8')));return;}
       if(req.method==='GET'&&path==='/api/chat/examples'){send(200,await chatExamples());return;}

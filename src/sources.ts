@@ -147,3 +147,5 @@ export function detailAvailability(id:string,raw:string){
   }
   return {vessel:'unknown',portRole:'unknown'};
 }
+
+export function missingParserMessage(id:string){const label=liveCarriers.find(c=>c.id===id)?.label||(id==='yangming-html'?'Yang Ming HTML':id);return `Парсер для ${label} ще не побудований — натисніть «Побудувати». Після генерації перегляньте результат і натисніть Approve.`;}

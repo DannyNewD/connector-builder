@@ -4,15 +4,17 @@ A local demonstration of self-healing shipping tracking connectors, an MCP serve
 
 ## Quickstart — Windows, macOS, Linux
 
-1. Install **Node.js 24.13.1** with npm (`.nvmrc`; `nvm use` if supported by your version manager). Clone or extract the project and open a terminal in this folder.
+1. Install **Node.js 24 or newer** with npm (recommended LTS: 24.13.1) (`.nvmrc`; `nvm use` if supported by your version manager). Clone or extract the project and open a terminal in this folder.
 2. Run `npm install` (or `npm ci` for locked versions). For AI generation, install and sign in to [Codex CLI](https://developers.openai.com/codex/cli/) or [Claude Code](https://code.claude.com/docs/en/setup). Detection prefers Codex, then Claude. Calls use your CLI account and may consume quota. No API key or browser installation is needed for the server.
-3. Run `npm start` and open **http://127.0.0.1:4317**. Stop with Ctrl+C. First launch seeds `data/state.json` from bundled fixtures; no existing data directory is needed.
+3. Run `npm run up` and open **http://127.0.0.1:4317**. The command exits while the server keeps running independently of the terminal. Logs: `logs/server.log`; PID: `logs/server.pid`. Use `npm run status` and `npm run down`. An occupied port prevents a second start. First launch creates `data/state.json` with one approved demo parser: Yang Ming JSON (format 1, healthy). The other sources are unbuilt. No existing data directory is needed.
 
-You can tell an AI agent: **“Read AGENTS.md, set this up and run it.”** The interface is Ukrainian. Without a CLI, it displays **«встановіть Codex або Claude CLI»**. Source listings, recorded payload inspection, and MCP discovery still work. Tracking and live lookup require an approved parser; existing approved parsers work without an LLM. A fresh copy has no approved parsers, so its first build needs a CLI. Ordinary chat uses an LLM; external MCP calls do not.
+Agents **must** use `npm run up`, never a background `npm start` inside a temporary command session. After the command exits, verify the URL responds with a new request. Humans can also use `npm start` in a terminal kept open, then Ctrl+C to stop. If the UI loses the server, a prominent banner explains how to restart it.
+
+You can tell an AI agent: **“Read AGENTS.md, set this up and run it.”** The interface is Ukrainian. Without a CLI, it displays **«встановіть Codex або Claude CLI»**. Source listings, recorded payload inspection, and MCP discovery still work. Tracking and live lookup require an approved parser; existing approved parsers work without an LLM. A fresh copy includes a Codex-generated Yang Ming JSON parser validated against the current contract, oracle and generated tests. This is a bundled demo approval (automated validation, not a claim of human review); new builds and repairs still require review. Ordinary chat uses an LLM; external MCP calls do not.
 
 ## Demo: build → approve → break → repair → approve
 
-1. Select **Yang Ming / JSON** (`yangming`), click **Побудувати парсер**, and wait for a proposal (possibly several minutes). Review diagnosis, code, tests, and diff.
+1. To demonstrate the first build, click **Почати з нуля** (backs up existing state and clears approvals). Select **Yang Ming / JSON** (`yangming`), click **Побудувати парсер**, and wait for a proposal (possibly several minutes). Review diagnosis, code, tests, and diff.
 2. Enter a reviewer label and click **Approve**. The recorded timeline becomes available.
 3. Click **Зламати формат**, then **Перевірити зараз**. This changes only the local recording. The monitor queues an AI repair; the active version stays unchanged.
 4. Review the repair diff and tests, then **Approve**. The timeline reads through the repaired version.
@@ -22,7 +24,7 @@ Learning mode explains controls without executing actions. **Почати з н�
 
 ## External MCP clients
 
-Keep `npm start` running. Streamable HTTP endpoint: **http://127.0.0.1:4317/mcp**.
+Start with `npm run up` (or keep the `npm start` terminal open). Streamable HTTP endpoint: **http://127.0.0.1:4317/mcp**.
 
 Claude Code project `.mcp.json`:
 
@@ -96,4 +98,4 @@ Local prototype without authentication or production isolation: keep it on loopb
 
 Only public carrier pages/endpoints; no login, CAPTCHA solving, anti-bot bypass, arbitrary browser-form automation, or availability guarantee. The monitor checks recordings, not continuous live traffic. Fixtures are snapshots, not current shipment positions. Yang Ming HTML is a browser-rendered recording without live lookup. Unknown time zones, vessel details, and ETA remain unknown. The normalized model is inspired by DCSA, not a complete implementation. Carrier content retains third-party rights; MIT covers project code.
 
-Українською: встановіть Node.js 24.13.1, виконайте `npm install` і `npm start`. Для генерації потрібен авторизований Codex або Claude CLI. Демо змінює локальний запис; кожну нову версію парсера потрібно переглянути й схвалити.
+Українською: встановіть Node.js 24 або новіший (рекомендована LTS: 24.13.1), виконайте `npm install` і `npm run up`. Для генерації потрібен авторизований Codex або Claude CLI. Демо змінює локальний запис; кожну нову версію парсера потрібно переглянути й схвалити.

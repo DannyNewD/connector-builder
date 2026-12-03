@@ -4,9 +4,9 @@ This folder is a standalone local demonstration of tracking connector generation
 
 ## Install and run
 
-1. Work in this directory. Use Node.js 24.13.1 (.nvmrc; supported range in package.json). Check node and npm versions.
+1. Work in this directory. Use Node.js 24 or newer; .nvmrc recommends LTS 24.13.1 (supported range in package.json). Do not downgrade an installed newer version solely to match .nvmrc. Check node and npm versions.
 2. Run `npm ci` when the lockfile exists (`npm install` also works). No database, environment file, browser, or existing data directory is needed.
-3. Run `npm start` and open http://127.0.0.1:4317. First launch seeds unbuilt sources from fixtures into data/state.json. Stop only the server process you started when finished, unless the user wants it left running.
+3. Agents MUST use `npm run up`: it detaches the server from the calling shell, writes logs/server.log and logs/server.pid, prints the URL, and exits. NEVER launch npm start as a background job in a temporary shell/session. After the command finishes, make a NEW request to http://127.0.0.1:4317 and verify it responds (use PORT for another port). `npm run status` reports status; `npm run down` stops only the managed PID. Do not stop a pre-existing server. Humans may use npm start in a terminal they keep open. First launch seeds Yang Ming JSON with a bundled approved demo parser (format 1, healthy); other sources are unbuilt; existing state is preserved. Global reset deliberately returns them to unbuilt.
 
 Detection prefers Codex CLI, then Claude CLI on PATH. The user must install and authenticate one for AI generation/chat. Do not initiate account login or consume real model quota merely to verify setup. Without a CLI, show the installation message and keep non-LLM endpoints usable. LLM_PROVIDER overrides selection; LLM_COMMAND/LLM_ARGS configure a custom provider. README.md documents other variables.
 

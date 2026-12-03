@@ -10,7 +10,7 @@ import type {Provider} from './provider.ts';
 import {schema} from './model.ts';
 import type {Sample,Generated,Event} from './model.ts';
 import {parse,validate} from './sandbox.ts';
-import {detailAvailability,fixture,fetchPublic,fetchCarrier,liveCapability,LookupError,hash,mutate,oracle,sourceDetails,seedSources} from './sources.ts';
+import {missingParserMessage,detailAvailability,fixture,fetchPublic,fetchCarrier,liveCapability,LookupError,hash,mutate,oracle,sourceDetails,seedSources} from './sources.ts';
 
 type Version={id:string;code:string;reviewer:string;approvedAt:string;proposalId:string};
 type Source={id:string;url:string;container:string;sample:Sample;formatVersion:number;health:string;lastError?:string;activeVersion?:string;versions:Version[];proposalId?:string;jobId?:string;autoBlocked:boolean;control:boolean};
@@ -48,7 +48,17 @@ export class Engine {
     this.state=existsSync(this.file)?JSON.parse(readFileSync(this.file,'utf8')):{sources:[],jobs:[],proposals:[],audit:[]};
     for(const job of this.state.jobs)if(['queued','running'].includes(job.status)){job.status='failed';job.error='Interrupted by restart';const s=this.source(job.sourceId);s.autoBlocked=true;s.health='failed';s.jobId=undefined;}
   }
-  async init(){for(const {id,container} of seedSources){if(this.state.sources.some(s=>s.id===id))continue;const sample=await fixture(id);this.state.sources.push({id,url:sample.url,container,sample,formatVersion:1,health:'unbuilt',versions:[],autoBlocked:false,control:true});}this.save();}
+  async init(){
+    const seeds=JSON.parse(readFileSync(new URL('../fixtures/approved-parsers.json',import.meta.url),'utf8')) as Record<string,Version>;
+    for(const {id,container} of seedSources){
+      if(this.state.sources.some(s=>s.id===id))continue;
+      const sample=await fixture(id),seed=seeds[id];
+      if(!seed){this.state.sources.push({id,url:sample.url,container,sample,formatVersion:1,health:'unbuilt',versions:[],autoBlocked:false,control:true});continue;}
+      const {id:versionId,code,reviewer,approvedAt,proposalId}=seed;
+      this.state.sources.push({id,url:sample.url,container,sample,formatVersion:1,health:'healthy',activeVersion:versionId,versions:[{id:versionId,code,reviewer,approvedAt,proposalId}],autoBlocked:false,control:true});
+    }
+    this.save();
+  }
   save(){writeFileSync(this.file+'.tmp',JSON.stringify(this.state,null,2));renameSync(this.file+'.tmp',this.file);}
   async reset(){
     await this.queue;
@@ -70,14 +80,14 @@ export class Engine {
   body(s:Source){return mutate(s.sample,s.formatVersion);}
   active(s:Source){return s.versions.find(v=>v.id===s.activeVersion);}
   async checked(s:Source,code:string,body=this.body(s)){const finish=operation('tests','Validation and oracle',{sourceId:s.id,oracle:s.control});try{const events=await parse(code,body,s.container,s.versions.find(v=>v.code===code)?.id);validate(events,s.container);if(s.control)oracle(s.id,events);finish(true,{events:events.length});return events;}catch(error){finish(false,{reason:'Parser or semantic validation rejected'});throw error;}}
-  async track(id:string,cntr:string){const s=this.source(id);if(cntr!==s.container)throw new Error('This capture contains a different container; add its real URL first');const v=this.active(s);if(!v)throw new Error('No approved connector');const events=await this.checked(s,v.code);return {sourceId:id,version:v.id,mode:'recorded',sourceUrl:s.url,capturedAt:s.sample.fetchedAt,fetchedAt:s.sample.fetchedAt,availability:detailAvailability(id,this.body(s)),events:events.map(e=>({...e,receivedTime:s.sample.fetchedAt,sourceId:id,shipmentId:null}))};}
+  async track(id:string,cntr:string){const s=this.source(id);if(cntr!==s.container)throw new Error('This capture contains a different container; add its real URL first');const v=this.active(s);if(!v)throw new Error(missingParserMessage(id));const events=await this.checked(s,v.code);return {sourceId:id,version:v.id,mode:'recorded',sourceUrl:s.url,capturedAt:s.sample.fetchedAt,fetchedAt:s.sample.fetchedAt,availability:detailAvailability(id,this.body(s)),events:events.map(e=>({...e,receivedTime:s.sample.fetchedAt,sourceId:id,shipmentId:null}))};}
   private liveCache=new Map<string,{expires:number;value:Awaited<ReturnType<Engine['trackLive']>>}>();
   private livePending=new Map<string,Promise<Awaited<ReturnType<Engine['trackLive']>>>>();
   private carrierQueue:Promise<unknown>=Promise.resolve();
   private nextLookup=0;
   async trackForChat(id:string,container:string){
     if(!/^[A-Z]{4}\d{7}$/.test(container))throw new Error('Invalid container');
-    const s=this.source(id),key=JSON.stringify([id,container,s.activeVersion]);
+    const s=this.source(id);if(!this.active(s))throw new Error(missingParserMessage(id));const key=JSON.stringify([id,container,s.activeVersion]);
     const cached=this.liveCache.get(key);
     let value=cached&&cached.expires>Date.now()?cached.value:undefined;
     if(!value){
@@ -107,7 +117,7 @@ export class Engine {
     if(!/^[A-Z]{4}\d{7}$/.test(cntr))return fail('invalid_container','Введіть 4 латинські літери та 7 цифр, наприклад FFAU1287557.');
     const s=this.source(id),v=this.active(s);
     if(!v&&(s.jobId||s.proposalId))return fail('parser_pending','Парсер ще готується або очікує review. Дочекайтеся завершення та схваліть зміну в блоці нижче.');
-    if(!v)return fail('no_parser','Для цього джерела ще немає схваленого парсера. Побудуйте його та схваліть зміну в блоці review.');
+    if(!v)return fail('no_parser',missingParserMessage(id));
     let sample:Sample;
     try{sample=await acquire(id,cntr)}catch(e){
       if(e instanceof LookupError)return fail(e.code,e.message);
