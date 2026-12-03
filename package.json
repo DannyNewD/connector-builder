@@ -1,0 +1,29 @@
+{
+  "name": "connector-builder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.ts",
+    "demo": "node src/demo.ts",
+    "test": "node --test test/*.test.ts",
+    "check": "tsc --noEmit",
+    "zip": "node scripts/zip.mjs",
+    "test:ui": "node --test test/ui/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "diff": "^8.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "playwright": "^1.65.2",
+    "fflate": "^0.8.2"
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.13.1 <25"
+  }
+}

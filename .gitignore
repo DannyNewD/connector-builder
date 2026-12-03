@@ -1,0 +1,11 @@
+node_modules/
+data/
+.demo-data/
+backups/
+*.backup*
+*.bak
+.env
+.env.*
+*.zip
+playwright-report/
+test-results/

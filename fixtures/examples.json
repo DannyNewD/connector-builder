@@ -1,0 +1,182 @@
+[
+  {
+    "source": "yangming",
+    "container": "FFAU1287557",
+    "verifiedAt": "2026-12-02T20:49:24.018Z",
+    "note": "Виданий одержувачу в Savannah 30.11; 7 подій.",
+    "originUrl": "https://e-solution.yangming.com/files/E-Service/UserManual/Track_Trace_Cargo%20Tracking.pdf#page=3",
+    "url": "https://www.yangming.com/api/CargoTracking/GetTracking?paramTrackNo=FFAU1287557&paramTrackPosition=SEARCH&paramRefNo=",
+    "method": "GET"
+  },
+  {
+    "source": "yangming",
+    "container": "YMMU6852573",
+    "verifiedAt": "2026-12-02T20:50:33.270Z",
+    "note": "У дорозі Shanghai → Istanbul; 4 фактичні події та прогноз прибуття 12.12.",
+    "originUrl": "https://customs.gov.ph/wp-content/uploads/2026/04/2026-67-AOCG-MEMO.pdf#page=3",
+    "url": "https://www.yangming.com/api/CargoTracking/GetTracking?paramTrackNo=YMMU6852573&paramTrackPosition=SEARCH&paramRefNo=",
+    "method": "GET"
+  },
+  {
+    "source": "yangming",
+    "container": "YMMU6591206",
+    "verifiedAt": "2026-12-02T20:50:35.175Z",
+    "note": "Прийнятий терміналом Xiamen 26.11; 2 події.",
+    "originUrl": "https://customs.gov.ph/wp-content/uploads/2024/12/2024-233-AOCG-MEMO.pdf#page=1",
+    "url": "https://www.yangming.com/api/CargoTracking/GetTracking?paramTrackNo=YMMU6591206&paramTrackPosition=SEARCH&paramRefNo=",
+    "method": "GET"
+  },
+  {
+    "source": "one",
+    "container": "BMOU1468641",
+    "verifiedAt": "2026-12-02T20:49:24.511Z",
+    "note": "Порожній контейнер повернутий у Manila 19.10; 8 датованих подій.",
+    "originUrl": "https://www.one-line.com/one-ecom/static/user-guides/track-trace/How%20to%20Guide%20-%20Cargo%20Tracking.pdf#page=2",
+    "url": "https://ecomm.one-line.com/api/v2/edh/containers/track-and-trace/cop-events?booking_no=SGNGX3730500&container_no=BMOU1468641",
+    "method": "GET"
+  },
+  {
+    "source": "one",
+    "container": "DFSU4391334",
+    "verifiedAt": "2026-12-02T20:50:08.452Z",
+    "note": "Порожній контейнер повернутий у Los Angeles 01.08; 8 датованих подій.",
+    "originUrl": "https://www.one-line.com/ecom/DocRoot/guide/ONE_Cargo_Tracking.pdf#page=1",
+    "url": "https://ecomm.one-line.com/api/v2/edh/containers/track-and-trace/cop-events?booking_no=BKKGH1580500&container_no=DFSU4391334",
+    "method": "GET"
+  },
+  {
+    "source": "thpa",
+    "container": "TCKU7986020",
+    "verifiedAt": "2026-12-02T20:49:38.705Z",
+    "note": "Вивантажений 18.11; запис AGRICULTURAL(TOTAL) 24.11, завершення огляду не підтверджене.",
+    "originUrl": "https://webportal.thpa.gr/ctreport/inspections/status",
+    "url": "https://webportal.thpa.gr/ctreport/container/track",
+    "method": "POST"
+  },
+  {
+    "source": "thpa",
+    "container": "TEMU3114487",
+    "verifiedAt": "2026-12-02T20:49:40.568Z",
+    "note": "Вивантажений 01.12; CUSTOMS SAMPLING 02.12, завершення огляду не підтверджене.",
+    "originUrl": "https://webportal.thpa.gr/ctreport/inspections/status",
+    "url": "https://webportal.thpa.gr/ctreport/container/track",
+    "method": "POST"
+  },
+  {
+    "source": "thpa",
+    "container": "TIIU8377274",
+    "verifiedAt": "2026-12-02T20:49:42.433Z",
+    "note": "Вивантажений 01.12; SAMPLING 02.12, завершення огляду не підтверджене.",
+    "originUrl": "https://webportal.thpa.gr/ctreport/inspections/status",
+    "url": "https://webportal.thpa.gr/ctreport/container/track",
+    "method": "POST"
+  },
+  {
+    "source": "yangming",
+    "container": "YMMU6967090",
+    "verifiedAt": "2026-12-02T21:55:15.330Z",
+    "note": "7 фактичних подій; порожній контейнер прийнятий терміналом 26.10 о 15:00.",
+    "originUrl": "https://customs.gov.ph/wp-content/uploads/2026/04/2026-67-AOCG-MEMO.pdf#page=3",
+    "url": "https://www.yangming.com/api/CargoTracking/GetTracking?paramTrackNo=YMMU6967090&paramTrackPosition=SEARCH&paramRefNo=",
+    "method": "GET"
+  },
+  {
+    "source": "yangming",
+    "container": "YMMU1198942",
+    "verifiedAt": "2026-12-02T21:55:17.979Z",
+    "note": "12 фактичних подій; остання — вивантаження 25.07 о 19:57.",
+    "originUrl": "https://webportal.thpa.gr/ctreport/inspections/status",
+    "url": "https://www.yangming.com/api/CargoTracking/GetTracking?paramTrackNo=YMMU1198942&paramTrackPosition=SEARCH&paramRefNo=",
+    "method": "GET"
+  },
+  {
+    "source": "yangming",
+    "container": "YMMU6615632",
+    "verifiedAt": "2026-12-02T21:55:19.895Z",
+    "note": "1 фактична подія: порожній контейнер прийнятий терміналом 21.10 о 14:28.",
+    "originUrl": "https://www2.customs.gov.ph/wp-content/uploads/2023/05/2023-142-AOCG-MEMO.pdf#page=5",
+    "url": "https://www.yangming.com/api/CargoTracking/GetTracking?paramTrackNo=YMMU6615632&paramTrackPosition=SEARCH&paramRefNo=",
+    "method": "GET"
+  },
+  {
+    "source": "yangming",
+    "container": "YMMU6150670",
+    "verifiedAt": "2026-12-02T21:55:21.837Z",
+    "note": "2 фактичні події; завантажений контейнер прийнятий терміналом 27.11 о 15:01.",
+    "originUrl": "https://customs.gov.ph/port-of-manila-for-week-of-dec-26-30-2017/",
+    "url": "https://www.yangming.com/api/CargoTracking/GetTracking?paramTrackNo=YMMU6150670&paramTrackPosition=SEARCH&paramRefNo=",
+    "method": "GET"
+  },
+  {
+    "source": "one",
+    "container": "ONEU1726463",
+    "verifiedAt": "2026-12-02T21:55:24.527Z",
+    "note": "12 датованих подій; запис повернення порожнього контейнера 23.09 о 13:40, локальний час.",
+    "originUrl": "https://customs.gov.ph/wp-content/uploads/2025/11/2025-231-AOCG-MEMO.pdf#page=1",
+    "url": "https://ecomm.one-line.com/api/v2/edh/containers/track-and-trace/cop-events?booking_no=BCNG05363400&container_no=ONEU1726463",
+    "method": "GET"
+  },
+  {
+    "source": "one",
+    "container": "ONEU5808488",
+    "verifiedAt": "2026-12-02T21:55:27.015Z",
+    "note": "12 датованих подій; прибуття 06.01.2027 — майбутня подія, не підтвердження прибуття.",
+    "originUrl": "https://customs.gov.ph/wp-content/uploads/2024/12/2024-234-AOCG-MEMO.pdf#page=1",
+    "url": "https://ecomm.one-line.com/api/v2/edh/containers/track-and-trace/cop-events?booking_no=PNHG51943300&container_no=ONEU5808488",
+    "method": "GET"
+  },
+  {
+    "source": "one",
+    "container": "ONEU0769877",
+    "verifiedAt": "2026-12-02T21:55:29.601Z",
+    "note": "8 датованих подій; майбутнє прибуття 28.12 стоїть після вивантаження 27.12 — неузгодженість джерела.",
+    "originUrl": "https://customs.gov.ph/wp-content/uploads/2025/02/2025-30-AOCG-MEMO.pdf#page=1",
+    "url": "https://ecomm.one-line.com/api/v2/edh/containers/track-and-trace/cop-events?booking_no=MUMGC2880403&container_no=ONEU0769877",
+    "method": "GET"
+  },
+  {
+    "source": "one",
+    "container": "ONEU0033593",
+    "verifiedAt": "2026-12-02T21:55:34.101Z",
+    "note": "14 датованих подій, зокрема перевезення між терміналами; прибуття 14.12 — майбутня подія.",
+    "originUrl": "https://customs.gov.ph/port-of-cebu-for-week-of-july-13-19-2018/",
+    "url": "https://ecomm.one-line.com/api/v2/edh/containers/track-and-trace/cop-events?booking_no=SELGL1385900&container_no=ONEU0033593",
+    "method": "GET"
+  },
+  {
+    "source": "thpa",
+    "container": "TLLU2372240",
+    "verifiedAt": "2026-12-02T21:55:36.261Z",
+    "note": "2 події: вивантаження 01.12 і SAMPLING 02.12; завершення огляду не підтверджене.",
+    "originUrl": "https://webportal.thpa.gr/ctreport/inspections/status",
+    "url": "https://webportal.thpa.gr/ctreport/container/track",
+    "method": "POST"
+  },
+  {
+    "source": "thpa",
+    "container": "MRKU6696348",
+    "verifiedAt": "2026-12-02T21:55:38.119Z",
+    "note": "2 події: вивантаження та CUSTOMS SAMPLING 02.12; завершення огляду не підтверджене.",
+    "originUrl": "https://webportal.thpa.gr/ctreport/inspections/status",
+    "url": "https://webportal.thpa.gr/ctreport/container/track",
+    "method": "POST"
+  },
+  {
+    "source": "thpa",
+    "container": "MRKU9843334",
+    "verifiedAt": "2026-12-02T21:55:40.001Z",
+    "note": "2 події: вивантаження 17.11 і SAMPLING 02.12; завершення огляду не підтверджене.",
+    "originUrl": "https://webportal.thpa.gr/ctreport/inspections/status",
+    "url": "https://webportal.thpa.gr/ctreport/container/track",
+    "method": "POST"
+  },
+  {
+    "source": "thpa",
+    "container": "TXGU7956932",
+    "verifiedAt": "2026-12-02T21:55:41.854Z",
+    "note": "2 події: вивантаження 30.11 і SAMPLING 02.12; завершення огляду не підтверджене.",
+    "originUrl": "https://webportal.thpa.gr/ctreport/inspections/status",
+    "url": "https://webportal.thpa.gr/ctreport/container/track",
+    "method": "POST"
+  }
+]
